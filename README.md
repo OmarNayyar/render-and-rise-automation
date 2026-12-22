@@ -2,7 +2,7 @@
 
 **Python · PySide6 · Image processing · Dropbox**
 
-I built a desktop tool that takes one approved artwork through six print formats, room mockups and customer delivery. A local queue tracks progress so the operator can review files before publishing them.
+I built this desktop app to prepare digital prints for my Etsy shop. It takes one artwork through resizing, mockup creation and packaging, then uploads the files to Dropbox and creates a delivery PDF.
 
 [Workflow](#automated-workflow) · [Gallery](#screenshots--gallery) · [Local setup](#running-locally)
 
@@ -10,15 +10,15 @@ I built a desktop tool that takes one approved artwork through six print formats
 | --- | --- |
 | ![Bear laundry wall-art master](docs/images/product-example-bear.png) | ![Bear laundry wall-art mockup](docs/images/mockup-example-bear.png) |
 
-**Storefront history** — The Etsy shop recorded 13 sales before becoming inactive. This repository preserves the production workflow and selected outputs.
+The shop recorded **13 sales** before it became inactive. The examples below show how I prepared and delivered the files.
 
 ## The Problem
 
-Each digital-art listing required the same error-prone work: upscale a master, crop it for six print ratios, place it into multiple mockups, package the files, publish delivery assets, and keep the product record synchronized. Doing that manually made naming, dimensions, folders, and delivery links easy to get wrong.
+Each listing needed six print sizes, several room mockups and a working download link. Preparing them by hand meant checking dimensions, filenames and folders for every new design.
 
 ## The Solution
 
-Render & Rise turns one approved master asset into a consistent delivery package. A CSV-backed queue records each product's state, the GUI exposes controlled actions, and validation prevents missing inputs from silently moving forward.
+A CSV queue tracks each design. The app checks for missing files before processing and shows which products still need review.
 
 ## System Architecture
 
@@ -37,7 +37,7 @@ flowchart TD
     I --> J[Manual Etsy upload or scheduling]
 ```
 
-The final Etsy publication step was deliberately left manual. Automation is strongest at deterministic production work; subjective quality and customer-facing decisions remain human responsibilities.
+I kept the final publishing step manual so I could check each listing as a buyer would see it.
 
 ## Automated Workflow
 
@@ -55,12 +55,10 @@ The pipeline provides queue/state management, upscaling, saliency-aware crops, s
 
 ## Human-in-the-Loop QA
 
-There are two intentional review gates:
+I review each product twice.
 
-1. **Before processing:** select the master and confirm composition, artifacts, and print suitability.
-2. **Before sale:** inspect exports, mockups, naming, delivery contents, and the final listing presentation.
-
-This prevents an incorrect generated or composited asset from silently reaching a customer.
+1. **Before processing**, I check the composition and look for image defects that could show up in print.
+2. **Before publishing**, I check the crops, filenames, mockups and contents of the download.
 
 ## Key Features
 
@@ -87,7 +85,7 @@ Python, PySide6, OpenCV, NumPy, Pillow, Dropbox SDK, python-docx, docx2pdf, path
 | --- | --- |
 | ![Hedgehog pancake wall-art mockup](docs/images/mockup-example-hedgehog.png) | ![Aspect-ratio delivery guide](docs/images/aspect-ratio-guide.png) |
 
-These are representative production artifacts. The repository intentionally excludes the full multi-gigabyte product archive.
+The gallery includes sample outputs from the shop. The full product archive is several gigabytes and stays offline.
 
 ## Repository Structure
 
@@ -95,7 +93,7 @@ These are representative production artifacts. The repository intentionally excl
 render-and-rise-automation/
 ├── assets/                  # Contracts for local delivery and mockup templates
 ├── config/                  # Local configuration guidance
-├── docs/images/             # Six representative portfolio images
+├── docs/images/             # Six sample images from the shop
 ├── examples/                # Walkthrough of the operator workflow
 ├── sample_data/             # Synthetic, privacy-safe queue rows
 ├── src/render_and_rise/     # GUI, orchestration, image, Dropbox, and PDF modules
@@ -119,23 +117,17 @@ An operator creates a queue row, attaches a master, performs QA, and marks it `A
 - Queue writes preserve extra columns so workflow metadata is not discarded.
 - Secrets, delivery links, production queues, generated products, caches, and logs are excluded from Git.
 
-## Live-Market Validation
+## Store History
 
-- The pipeline supported a real Etsy storefront and approximately 20 published listings.
-- The later available Shop Manager record shows **13 sales**.
-- That later record also shows the Etsy account suspended and the listings deactivated.
-- The commercial experiment is no longer operating; budget constraints contributed to discontinuing it.
-- The software is maintained and documented here as an automation-engineering portfolio project.
-
-This is evidence of deployment and learning, not a claim that the business was commercially successful.
+I used the tool to prepare about 20 Etsy listings. The last Shop Manager screenshot shows 13 sales, an account suspension and deactivated listings. Budget constraints also contributed to my decision to stop running the shop.
 
 ## Lessons Learned
 
-The project reinforced that reliable automation is mostly about state, validation, reproducible naming, and well-placed human decisions. It also showed why credentials and generated customer artifacts must be separated from source code, and why external services need idempotent operations and clear failure messages.
+A failed upload can leave product records out of sync with the files. Consistent filenames, saved progress and clear error messages made it easier to pick up where I left off.
 
 ## Current Status
 
-The included code reflects the working local production system with targeted cleanup for public release. It is a portfolio snapshot, not a hosted SaaS product. The Etsy storefront is inactive, production credentials and links are not included, and privately licensed mockup source files must be supplied locally.
+The app runs locally. You’ll need your own Dropbox credentials, delivery links and licensed mockup files.
 
 ## Running Locally
 
